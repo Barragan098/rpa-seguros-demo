@@ -1,0 +1,6 @@
+policy_number,customer_alias,product,renewal_due
+DEMO-2026-0001,Cliente Demo Alfa,Seguro Auto,2026-08-12
+DEMO-2026-0002,Cliente Demo Beta,Seguro Residencial,2026-08-18
+DEMO-2026-0003,Cliente Demo Gama,Seguro Empresarial,2026-08-25
+DEMO-2026-0004,Cliente Demo Delta,Seguro Vida,2026-09-02
+DEMO-2026-0005,Cliente Demo Omega,Seguro Auto,2026-09-10

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal de Cancelamentos Demo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      background: #f6f8f7;
+      color: #172033;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+    }
+    main {
+      width: min(760px, calc(100vw - 32px));
+      background: #ffffff;
+      border: 1px solid #dbe4de;
+      border-radius: 8px;
+      box-shadow: 0 12px 40px rgba(23, 32, 51, 0.08);
+      padding: 28px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+    }
+    p {
+      margin: 0 0 22px;
+      color: #566178;
+    }
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .search {
+      display: flex;
+      gap: 10px;
+    }
+    input {
+      flex: 1;
+      border: 1px solid #b9c3d3;
+      border-radius: 6px;
+      font-size: 16px;
+      padding: 12px;
+    }
+    button {
+      border: 0;
+      border-radius: 6px;
+      background: #047857;
+      color: #ffffff;
+      cursor: pointer;
+      font-weight: 700;
+      padding: 0 18px;
+    }
+    .status {
+      margin-top: 24px;
+      padding: 14px;
+      border-radius: 6px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Portal de Cancelamentos Demo</h1>
+    <p>Ambiente ficticio criado somente para demonstracao de automacao.</p>
+
+    <label for="policy-input">Numero da apolice</label>
+    <div class="search">
+      <input id="policy-input" autocomplete="off" placeholder="DEMO-2026-0002">
+      <button id="search-button" type="button">Consultar</button>
+    </div>
+
+    <section id="status-box" class="status" aria-live="polite" hidden>
+      <span id="cancellation-status"></span>
+    </section>
+  </main>
+
+  <script>
+    const statuses = {
+      "DEMO-2026-0002": "CANCELADA",
+      "DEMO-2026-0005": "CANCELADA"
+    };
+
+    function showStatus() {
+      const policy = document.querySelector("#policy-input").value.trim().toUpperCase();
+      const status = statuses[policy] || "ATIVA";
+      document.querySelector("#status-box").hidden = false;
+      document.querySelector("#cancellation-status").textContent = status;
+    }
+
+    document.querySelector("#search-button").addEventListener("click", showStatus);
+    document.querySelector("#policy-input").addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        showStatus();
+      }
+    });
+  </script>
+</body>
+</html>

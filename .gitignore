@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local runtime outputs
+data/results_*.csv
+logs/
+output/
+tmp/
+
+# Secrets and real business data must never be added
+.env
+.env.*
+credentials/
+*.xlsx
+*.xls
+*.xlsm
+*.pdf
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Browser automation artifacts
+playwright-report/
+test-results/
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
